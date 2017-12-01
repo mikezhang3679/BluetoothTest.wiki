@@ -21,7 +21,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x92) {
 }
 ```
 
-## synchronised time(ID=93)
+## Synchronised time(ID=93)
 
 Once the app is connected to your band, you need to synchronize the correct timing from your phone to the band. (please send this command after the bracelet finish sending battery status and version information to your app, the command may not be valid if two commands are given at the same time. )
 
