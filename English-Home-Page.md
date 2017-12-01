@@ -3,7 +3,7 @@
 
 ### Notice : Do not send any instructions to the band when the band is sending the Version Information to the app, The Instructions may not be valid. 
 
-## battery status(ID=91)
+## Battery status(ID=91)
 ### parse data：
 
 ```
