@@ -1,7 +1,7 @@
 ## Description：
   After your band connects to our App  , it will automatically send the Battery status(91) and Version Information (92).
 
-### Notice : Do not send any instructions to the band when the band is sending the Version Information to the app, The Instructions may not be valid. 
+### Notice : Do not send any command to the band when the band is sending the Version Information to the app, The Instructions may not be valid. 
 
 ## Battery status(ID=91)
 ### parse data：
