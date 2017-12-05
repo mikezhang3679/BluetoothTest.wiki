@@ -369,7 +369,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0X52) {
 ```
 你可以根据手环发过来的year,month,day,hour,minute，来确定这一条睡眠记录的开始时间，然后你可以根据time来确定这条睡眠记录的结束时间。
 
-sleepId 告诉你了记录的类型。
+sleepId 告诉你了记录的睡眠类型。
 sleepId = 1 --> 一段睡眠    sleepId = 2 --> 深睡。
 
 所以你可以得到类似这样的一条睡眠记录
