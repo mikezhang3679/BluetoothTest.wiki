@@ -1,9 +1,25 @@
-## Description：
+## find bracelet(0X71)
+Send this command to the bracelet, the bracelet will vibrate
+
+### Send command:
+
+```
+ byte[] bytes = new byte[6];
+ bytes[0] = (byte) 0xAB;
+ bytes[1] = (byte) 0;
+ bytes[2] = (byte) 3;
+ bytes[3] = (byte) 0xFF;
+ bytes[4] = (byte) 0x71;
+ bytes[5] = (byte) 0x80;
+```
+
+## Battery status(ID=91)
+
+### Description：
   After your band connects to our App  , it will automatically send the Battery status(91) and Version Information (92).
 
 ### Notice : Do not send any command to the band when the band is sending the Version Information to the app, The Instructions may not be valid. 
 
-## Battery status(ID=91)
 ### parse data：
 
 ```
@@ -241,7 +257,7 @@ After APP sends a measurement command to the bracelet. The bracelet begins to me
 
 After APP sends a command to bracelet to start measuring, and bracelet begins to measure (heart rate or blood oxygen or blood pressure), and then returns to the data after 5 seconds. Then the data will be returned every 5 seconds until the sending command closes the measurement.
 
-### Sending commands:
+### Send commands:
 
 ```
  byte[] bytes = new byte[7];
@@ -300,7 +316,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x31) {
 ### One-key measurement：
 
 If you want to integrate the function of One-key measurement in APP, please send commad of One-key measurement to bracelet, when the bracelet receives command, the heart rate, blood pressure and blood oxygen data will be measured. And the measurement results will be returned after measurement is completed. (please send close command after a minute of starting open command)
-### Sending commands:
+### Send commands:
 ```
 byte[] bytes = new byte[7];
 bytes[0] = (byte) 0xAB;
@@ -329,10 +345,10 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x32) {
 ### Recording sleep time:
 
 Globelink-trans by hand over the data, calculate each time the sleep state is in a deep sleep, light sleep, or wake up. To get the sleep data of each section, we need to send instructions for the synchronized sleeping data to the bracelet, as well as to synchronize other data, and also to give the bracelet at a time. The ring will send the data after the time point.
-### Sending commands:
+### Send commands:
 ```
 Calendar calendar = Calendar.getInstance();
-//Sending a time
+//Send a time
 calendar.setTimeInMillis(timeInMillis);
 int year = calendar.get(Calendar.YEAR);
 int month = calendar.get(Calendar.MONTH) + 1;
