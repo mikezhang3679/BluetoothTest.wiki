@@ -1,4 +1,4 @@
-## Find bracelet(0X71)
+## Find bracelet(ID=0X71)
 Send this command to the bracelet, the bracelet will vibrate
 
 ### Send command:
@@ -13,7 +13,7 @@ Send this command to the bracelet, the bracelet will vibrate
  bytes[5] = (byte) 0x80;
 ```
 
-## Battery status(ID=91)
+## Battery status(ID=0X91)
 
 ### Description：
   After your band connects to our App  , it will automatically send the Battery status(91) and Version Information (92).
@@ -28,7 +28,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x91) {
 }
 ```
 
-## Version Information(ID=92) 
+## Version Information(ID=0X92) 
 ### parse data：
 ```
 if (datas.get(0) == 0xAB && datas.get(4) == 0x92) { 
@@ -37,7 +37,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x92) {
 }
 ```
 
-## Synchronised time(ID=93)
+## Synchronised time(ID=0X93)
 
 Once the app is connected to your band, you need to synchronize the correct timing from your phone to the band. (please send this command after the bracelet finish sending battery status and version information to your app, the command may not be valid if two commands are given at the same time. )
 
@@ -69,7 +69,7 @@ data[13] = (byte) (second & 0xff);
 These are the data that you need to send to the bracelet when you sync it, and if it is successful you will find that the time on your bracelet is consistent with the time on your phone.
 
 
-## Synchronised time(ID=51)
+## Synchronised time(ID=0X51)
 
 Now the time has been synchronized. It's time to get the data from the bracelet.
 
@@ -246,7 +246,7 @@ if (datas.get(0) == 0){
 ```
 
 
-## Single measurement,Real-time measurement(ID=0x31)
+## Single measurement,Real-time measurement(ID=0X31)
 
  
 ### Single measurement：
@@ -311,7 +311,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x31) {
 
 ```
 
-## One-key measurement(HR-BP-BO measurement at a time)(ID=0x32)
+## One-key measurement(HR-BP-BO measurement at a time)(ID=0X32)
 
 ### One-key measurement：
 
@@ -339,7 +339,7 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x32) {
 
 ```
 
-## Recording sleep time(ID=0x52)
+## Recording sleep time(ID=0X52)
 
 
 ### Recording sleep time:
