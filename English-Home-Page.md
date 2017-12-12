@@ -267,7 +267,7 @@ After APP sends a command to bracelet to start measuring, and bracelet begins to
  bytes[3] = (byte) 0xFF;
  //ID
  bytes[4] = (byte) 0x31;
- //heart Rate：0X09(Single) 0X0A(Real-time)|  blood Oxygen：0X11(Single) 0X12(Real-time)|  Blood Pressure：0X21(Single) 
+ //Heart Rate：0X09(Single) 0X0A(Real-time)|  Blood Oxygen：0X11(Single) 0X12(Real-time)|  Blood Pressure：0X21(Single) 
  //0X22(Real-time)
  bytes[5] = (byte) status;
  //0 close   1 Open
@@ -281,28 +281,28 @@ After APP sends a command to bracelet to start measuring, and bracelet begins to
 if (datas.get(0) == 0xAB && datas.get(4) == 0x31) {
      switch (datas.get(5)) {
          case 0x09:
-             //心率（单次）
+             //Heart Rate（Single）
              int heartRate = datas.get(6);
              break;
          case 0x11:
-             //血氧（单次）
+             //Blood Oxygen（Single）
              int bloodOxygen = datas.get(6);
              break;
          case 0x21:
-             //血压（单次）
+             //Blood Pressure（Single）
              int bloodPressureHigh = datas.get(6);
              int bloodPressureLow = datas.get(7);
              break;
          case 0X0A:
-             //心率（实时）
+             //Heart Rate（Real-time）
              int heartRate = datas.get(6);
              break;
          case 0x12:
-             //血氧（实时）
+             //Blood Oxygen（Real-time）
              int bloodOxygen = datas.get(6);
              break;
          case 0x22:
-             //血压（实时）
+             //Blood Pressure（Real-time）
              int bloodPressureHigh = datas.get(6);
              int bloodPressureLow = datas.get(7);
              break;
