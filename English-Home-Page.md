@@ -123,7 +123,7 @@ The commands that you need to send for Synchronizing data:
  data[11] = (byte) minute;
 
 ```
-Once you give this command, the bracelet will send you back the data. The next thing to do is analysis the data returned by the bracelet.
+Once you give this command, the bracelet will send you back the data. The next thing to do is parse the data returned by the bracelet.
 
 ### Parse data::
 
@@ -230,18 +230,18 @@ if (datas.get(0) == 0){
 ```
 
 
-## 单次测量、实时测量(ID=0x31)
+## Single measurement,Real-time measurement(ID=0x31)
 
  
-### 单次测量：
+### Single measurement：
 
-APP向手环发送一条开始测量的指令，手环开始测量（心率或血氧或血压）,45秒之后APP再发送关闭测量的指令，手环就会把测量结果返回给APP。（记得要发送关闭的指令，手环才会返回结果）
+After APP sends a measurement command to the bracelet. The bracelet begins to measure (heart rate or blood oxygen or blood pressure). After 45 seconds, APP sends the command of closing the measurement , bracelet will return measurement result to APP. (remember to send the closed instructions, the bracelet will return to the result)）
 
-### 实时测量：
+### Real-time measurement：
 
-APP向手环发送一条开始测量的指令，手环开始测量（心率或血氧或血压），5s之后返回数据。之后每隔5秒返回一个数据，直到发送指令关闭测量。
+After APP sends a command to bracelet to start measuring, and bracelet begins to measure (heart rate or blood oxygen or blood pressure), and then returns to the data after 5 seconds. Then the data will be returned every 5 seconds until the sending command closes the measurement.
 
-### 发送指令:
+### Sending commands:
 
 ```
  byte[] bytes = new byte[7];
@@ -249,13 +249,17 @@ APP向手环发送一条开始测量的指令，手环开始测量（心率或�
  bytes[1] = (byte) 0;
  bytes[2] = (byte) 4;
  bytes[3] = (byte) 0xFF;
- bytes[4] = (byte) 0x31;//ID
- bytes[5] = (byte) status;//心率：0X09(单次) 0X0A(实时)|  血氧：0X11(单次) 0X12(实时)|  血压：0X21(单次) 0X22(实时)
- bytes[6] = (byte) control;//0 关 1 开
+ //ID
+ bytes[4] = (byte) 0x31;
+ //heart Rate：0X09(Single) 0X0A(Real-time)|  blood Oxygen：0X11(Single) 0X12(Real-time)|  Blood Pressure：0X21(Single) 
+ //0X22(Real-time)
+ bytes[5] = (byte) status;
+ //0 close   1 Open
+ bytes[6] = (byte) control;
 ```
 
 
-### 解析数据：
+### parse data：
 
 ```
 if (datas.get(0) == 0xAB && datas.get(4) == 0x31) {
@@ -291,13 +295,12 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x31) {
 
 ```
 
-## 一键测量(ID=0x32)
+## One-key measurement(HR-BP-BO measurement at a time)(ID=0x32)
 
-### 一键测量：
+### One-key measurement：
 
-如果想在你的APP里面集成一键测量的功能，你发一键测量的指令给手环，手环收到指令之后就会开始测量心率、血压、血氧数据。并且在测量完成之后返回测量结果。（请在开启一分钟之后发送关闭测量的指令）
-
-### 发送指令:
+If you want to integrate the function of One-key measurement in APP, please send commad of One-key measurement to bracelet, when the bracelet receives command, the heart rate, blood pressure and blood oxygen data will be measured. And the measurement results will be returned after measurement is completed. (please send close command after a minute of starting open command)
+### Sending commands:
 ```
 byte[] bytes = new byte[7];
 bytes[0] = (byte) 0xAB;
@@ -306,9 +309,10 @@ bytes[2] = (byte) 4;
 bytes[3] = (byte) 0xFF;
 bytes[4] = (byte) 0x32;
 bytes[5] = (byte) 0x80;
-bytes[6] = (byte)control; //0关闭测量 1开启测量
+////0 --> close  1--> open
+bytes[6] = (byte)control; 
 ```
-### 解析数据:
+### parse data:
 ```
 if (datas.get(0) == 0xAB && datas.get(4) == 0x32) {
     int heartRate = datas.get(6);
@@ -319,17 +323,16 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0x32) {
 
 ```
 
-## 入睡时间记录(ID=0x52)
+## Recording sleep time(ID=0x52)
 
 
-### 入睡时间记录:
+### Recording sleep time:
 
-通过手环发过来的数据，计算出每一个时间段的睡眠状态是处于深睡、浅睡、或者醒来。要获取每一段的睡眠数据，需要向手环发送同步睡眠数据的指令，和同步其他数据一样，同样要一个时间点给手环。手环会把这个时间点之后的数据发送过来。
-
-### 发送指令:
+Globelink-trans by hand over the data, calculate each time the sleep state is in a deep sleep, light sleep, or wake up. To get the sleep data of each section, we need to send instructions for the synchronized sleeping data to the bracelet, as well as to synchronize other data, and also to give the bracelet at a time. The ring will send the data after the time point.
+### Sending commands:
 ```
 Calendar calendar = Calendar.getInstance();
-//发送一个时间过去
+//Sending a time
 calendar.setTimeInMillis(timeInMillis);
 int year = calendar.get(Calendar.YEAR);
 int month = calendar.get(Calendar.MONTH) + 1;
@@ -350,7 +353,7 @@ data[9] = (byte) day;
 data[10] = (byte) hour;
 data[11] = (byte) minute;
 ```
-### 解析数据:
+### parse data:
 
 ```
 if (datas.get(0) == 0xAB && datas.get(4) == 0X52) {
@@ -359,39 +362,39 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0X52) {
     int day = datas.get(8);
     int hour = datas.get(9);
     int minute = datas.get(10);
-    int sleepId = datas.get(11);//sleepId = 1 --> 一段睡眠    sleepId = 2 --> 深睡
+    int sleepId = datas.get(11);//sleepId = 1 -->a period sleep    sleepId = 2 --> deep sleep
     int time = datas.get(12) * 16 * 16 + datas.get(13);
 }
 ```
 
-### 说明：
+### Instructions：
 
 ```
-你可以根据手环发过来的year,month,day,hour,minute，来确定这一条睡眠记录的开始时间，然后你可以根据time来确定这条睡眠记录的结束时间。
+According to the year, month, day, hour, minute the brecelet sending, you can determine the start time of a sleep record. Then you can determine the end time of the sleep records according the time.
 
-sleepId 告诉你了记录的睡眠类型。
-sleepId = 1 --> 一段睡眠    sleepId = 2 --> 深睡。
+sleepId tells you the recording type of sleep.
+sleepId = 1 --> a period sleep    sleepId = 2 --> deep sleep
 
-所以你可以得到类似这样的一条睡眠记录
+So you can get a such kind of sleep record.
 sleepId=1 startTime=22:00 endTime=23:30 time=90 。
 
-当数据同步完成时，你会得到很多条这样的睡眠记录。
-sleepId = 2 的睡眠记录是深睡，你现在还需要知道有哪些时间段是浅睡和哪些时间段是醒来。
+When the data is synchronized, you will get a lot of such sleep records.
+sleepId = 2 sleep recording is deep sleep.You still need to know what time is a light sleep and which period of time you wake up.
 
-我们这样定义醒来的时间段，按照时间先后顺序如果两条相邻的sleepId=1的睡眠记录没有连接起来，那么没有连接的起来的那段时间就是醒来。
-例如：
-//这两条记录第一条记录的endTime 和 第二条记录的startTime 都是23:30 所以它们是连接起来的
+We define the time of waking up in chronological order. If two adjacent sleepId=1's sleep records are not connected, then the time when there is no connection is waking up.
+For example:
+//These two records of the first record of the endTime and the second records of the startTime are all 23:30,so they are connected.
 sleepId=1 startTime=22:00 endTime=23:30 time=90 ;
 sleepId=1 startTime=23:30 endTime=23:50 time=20 ;
 
-//这两条记录没有连接起来，第一条记录的endTime23:30 而第二条记录的startTime 都是23:35 
+//The two records are not connected, the first record endTime is 23:30 and the second records startTime is 23:35.
 sleepId=1 startTime=22:00 endTime=23:30 time=90 ;
 sleepId=1 startTime=23:35 endTime=23:50 time=15 ;
 
-//所以产生了醒来时间 
-sleepId=0 startTime=23:30 endTime=23:35 time=5 ;（假如我们定义醒来的sleepId=0）
+//So it generates wake up time 
+sleepId=0 startTime=23:30 endTime=23:35 time=5 ;（If we define the wake up sleepId=0）
 
-现在你可以计算出醒来的时间段了，也已经知道深睡的时间段了。那么总的睡眠时间段减去醒来时间段和深睡时间段就是浅睡的时间段。
+Now you can calculate the time of waking up and know the time of deep sleep. Then the total sleep time subtracted from the waking up time and the deep sleep time is the time of light sleep.
 ```
 
 
