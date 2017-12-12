@@ -1,4 +1,4 @@
-## find bracelet(0X71)
+## Find bracelet(0X71)
 Send this command to the bracelet, the bracelet will vibrate
 
 ### Send command:
