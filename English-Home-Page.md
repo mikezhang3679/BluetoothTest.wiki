@@ -143,7 +143,6 @@ Once you give this command, the bracelet will send you back the data. The next t
 
 ### Parse data::
 
-Directly on the code
 
 ```
 final byte[] txValue = intent.getByteArrayExtra(BluetoothLeService.EXTRA_DATA);
