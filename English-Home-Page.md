@@ -380,54 +380,5 @@ if (datas.get(0) == 0xAB && datas.get(4) == 0X52) {
     int sleepId = datas.get(11);//sleepId = 1 -->a period sleep    sleepId = 2 --> deep sleep
     int time = datas.get(12) * 16 * 16 + datas.get(13);
 }
-```
-
-### Instructions：
-
-```
-According to the year, month, day, hour, minute the brecelet sending, you can determine the start time of a sleep record. Then you can determine the end time of the sleep records according the time.
-
-sleepId tells you the recording type of sleep.
-sleepId = 1 --> a period sleep    sleepId = 2 --> deep sleep
-
-So you can get a such kind of sleep record.
-sleepId=1 startTime=22:00 endTime=23:30 time=90 。
-
-When the data is synchronized, you will get a lot of such sleep records.
-sleepId = 2 sleep recording is deep sleep.You still need to know what time is a light sleep and which period of time you wake up.
-
-We define the time of waking up in chronological order. If two adjacent sleepId=1's sleep records are not connected, then the time when there is no connection is waking up.
-For example:
-//These two records of the first record of the endTime and the second records of the startTime are all 23:30,so they are connected.
-sleepId=1 startTime=22:00 endTime=23:30 time=90 ;
-sleepId=1 startTime=23:30 endTime=23:50 time=20 ;
-
-//The two records are not connected, the first record endTime is 23:30 and the second records startTime is 23:35.
-sleepId=1 startTime=22:00 endTime=23:30 time=90 ;
-sleepId=1 startTime=23:35 endTime=23:50 time=15 ;
-
-//So it generates wake up time 
-sleepId=0 startTime=23:30 endTime=23:35 time=5 ;（If we define the wake up sleepId=0）
-
-Now you can calculate the time of waking up and know the time of deep sleep. Then the total sleep time subtracted from the waking up time and the deep sleep time is the time of light sleep.
-```
 
 
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
- 
